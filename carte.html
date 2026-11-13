@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const numero = data.numeroAdherent;
 
-    if (!numero || !/^PDP-2026-\d{6}$/.test(numero)) {
+    if (!numero || !/^PDP-\d{4}-\d{6}$/.test(numero)) {
 
         document.getElementById("numeroAdherent").textContent =
             "Numéro indisponible";
