@@ -426,8 +426,8 @@ carte.html<!DOCTYPE html>
         <!-- BOUTONS -->
         <div class="actions-carte">
 
-            <button onclick="window.print()">
-                📄 Télécharger / Imprimer la carte
+            <button onclick="telechargerCarte()">
+               📥 Télécharger ma carte (PDF)
             </button>
 
             <button onclick="window.location='adhesion.html'">
@@ -444,6 +444,10 @@ carte.html<!DOCTYPE html>
 <script src="js/script.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
 <script>
@@ -559,6 +563,40 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("Carte chargée :", numero);
 
 });
+
+async function telechargerCarte() {
+
+    const carte = document.querySelector(".carte");
+    const numero = document.getElementById("numeroAdherent").textContent;
+
+    try {
+
+        const canvas = await html2canvas(carte, {
+            scale: 3,
+            backgroundColor: "#ffffff"
+        });
+
+        const image = canvas.toDataURL("image/png");
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF({
+            orientation: "landscape",
+            unit: "mm",
+            format: [85.6, 54]
+        });
+
+        pdf.addImage(image, "PNG", 0, 0, 85.6, 54);
+
+        pdf.save("Carte_PDP_" + numero + ".pdf");
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Impossible de télécharger la carte.");
+
+    }
+}
 
 </script>
 
